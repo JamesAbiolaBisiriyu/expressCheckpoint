@@ -1,0 +1,88 @@
+<!-- Declare HTML5 doctype. -->
+<!DOCTYPE html>
+<!-- Root HTML element with language metadata. -->
+<html lang="en">
+  <!-- Document head for metadata and CSS. -->
+  <head>
+    <!-- Character encoding configuration. -->
+    <meta charset="UTF-8" />
+    <!-- Responsive behavior for mobile screens. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Dynamic title from route locals. -->
+    <title><%= title %></title>
+    <!-- Include shared stylesheet. -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <!-- Begin visible document body. -->
+  <body>
+    <!-- Shared navigation bar partial. -->
+    <%- include('partials/navbar') %>
+
+    <!-- Main content wrapper for contact page. -->
+    <main class="container page-content">
+      <!-- Page heading. -->
+      <h1>Contact us</h1>
+      <!-- Service-level expectation about response timing. -->
+      <p class="reply-note">We'll reply during working hours.</p>
+
+      <!-- Show server-side submission feedback when available. -->
+      <% const safeFormStatus = typeof formStatus !== 'undefined' ? formStatus : null; %>
+      <% const safeFormMessage = typeof formMessage !== 'undefined' ? formMessage : ''; %>
+      <% if (safeFormStatus === 'success') { %>
+      <p class="form-feedback form-feedback-success"><%= safeFormMessage %></p>
+      <% } %>
+      <% if (safeFormStatus === 'error') { %>
+      <p class="form-feedback form-feedback-error"><%= safeFormMessage %></p>
+      <% } %>
+
+      <!-- Two-column responsive grid: form + direct contact details. -->
+      <div class="contact-grid">
+        <!-- Left card: contact form block. -->
+        <section class="card">
+          <!-- Form section heading. -->
+          <h2>Send us a message</h2>
+          <!-- Submit to POST /contact for simple server-side handling. -->
+          <form class="contact-form" action="/contact" method="post">
+            <!-- Accessible label linked to name input. -->
+            <label for="name">Name</label>
+            <!-- Required name field. -->
+            <input id="name" name="name" type="text" required />
+
+            <!-- Accessible label linked to email input. -->
+            <label for="email">Email</label>
+            <!-- Required email field with browser email validation. -->
+            <input id="email" name="email" type="email" required />
+
+            <!-- Accessible label linked to message textarea. -->
+            <label for="message">Message</label>
+            <!-- Required message textarea with five visible rows. -->
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <!-- Submit button for sending contact request. -->
+            <button type="submit" class="button">Send Message</button>
+          </form>
+        </section>
+
+        <!-- Right card: direct contact details. -->
+        <section class="card">
+          <!-- Direct info section title. -->
+          <h2>Direct contact info</h2>
+          <!-- Unordered list of immediate contact channels. -->
+          <ul class="contact-list">
+            <!-- Official business email address. -->
+            <li>Email: hello@tollybisenterprises.com</li>
+            <!-- Phone number plus support availability window. -->
+            <li>Phone: +234 800 123 4567 (Mon-Fri, 9:00-17:00)</li>
+            <!-- Physical business location. -->
+            <li>Address: 29, Makoko Road, Adekunle Yaba</li>
+          </ul>
+          <!-- Optional after-hours guidance requested by the user. -->
+          <p class="after-hours-note">
+            If it's outside working hours, please email us and we'll respond
+            next business day.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

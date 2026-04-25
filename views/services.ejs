@@ -1,0 +1,83 @@
+<!-- Declare HTML5 document type. -->
+<!DOCTYPE html>
+<!-- Root HTML node with English language context. -->
+<html lang="en">
+  <!-- Metadata and shared CSS imports. -->
+  <head>
+    <!-- Use UTF-8 text encoding. -->
+    <meta charset="UTF-8" />
+    <!-- Mobile-first viewport configuration. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Dynamic page title from Express route locals. -->
+    <title><%= title %></title>
+    <!-- Shared stylesheet used by all views. -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <!-- Begin page body content. -->
+  <body>
+    <!-- Include common navbar partial at top of page. -->
+    <%- include('partials/navbar') %>
+
+    <!-- Main container for services content. -->
+    <main class="container page-content">
+      <!-- Top-level page heading. -->
+      <h1>Our Services</h1>
+      <!-- Responsive card grid for service offerings. -->
+      <div class="cards">
+        <!-- Service card: Consulting. -->
+        <article class="card">
+          <!-- Service title. -->
+          <h2>Consulting</h2>
+          <!-- Service description. -->
+          <p>
+            Guidance on frozen fish supply planning, stock management, and
+            distribution strategy.
+          </p>
+          <!-- Availability note required by assignment. -->
+          <p class="availability-note">Available only during working hours.</p>
+        </article>
+        <!-- Service card: Sales Support. -->
+        <article class="card">
+          <!-- Service title. -->
+          <h2>Sales Support</h2>
+          <!-- Service description. -->
+          <p>
+            Dedicated assistance for order placement, pricing details, and bulk
+            purchase coordination.
+          </p>
+          <!-- Availability note required by assignment. -->
+          <p class="availability-note">Available only during working hours.</p>
+        </article>
+        <!-- Service card: Customer Services. -->
+        <article class="card">
+          <!-- Service title. -->
+          <h2>Customer Services</h2>
+          <!-- Service description. -->
+          <p>
+            Fast responses to product questions, delivery updates, and general
+            support requests.
+          </p>
+          <!-- Availability note required by assignment. -->
+          <p class="availability-note">Available only during working hours.</p>
+        </article>
+        <!-- Service card: Training. -->
+        <article class="card">
+          <!-- Service title. -->
+          <h2>Training</h2>
+          <!-- Service description. -->
+          <p>
+            Practical onboarding for teams on product handling, storage, and
+            quality best practices.
+          </p>
+          <!-- Availability note required by assignment. -->
+          <p class="availability-note">Available only during working hours.</p>
+        </article>
+      </div>
+      <!-- Urgent-inquiry note requested in the assignment text. -->
+      <p class="urgent-note">
+        Contact us for urgent inquiries, and we will prioritize your request as
+        soon as our team is available during working hours.
+      </p>
+    </main>
+  </body>
+</html>

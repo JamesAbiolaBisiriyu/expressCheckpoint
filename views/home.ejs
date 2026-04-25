@@ -1,0 +1,50 @@
+<!-- Declare HTML5 so the browser uses modern standards mode. -->
+<!DOCTYPE html>
+<!-- Set the root document language to English for accessibility and SEO. -->
+<html lang="en">
+  <!-- Begin document metadata, external assets, and title. -->
+  <head>
+    <!-- Use UTF-8 so punctuation and symbols render correctly. -->
+    <meta charset="UTF-8" />
+    <!-- Ensure responsive scaling on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Inject page title value passed from Express route data. -->
+    <title><%= title %></title>
+    <!-- Load the shared stylesheet for all pages. -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <!-- Begin visible page content. -->
+  <body>
+    <!-- Include shared navigation header partial. -->
+    <%- include('partials/navbar') %>
+
+    <!-- Main content wrapper with shared layout classes. -->
+    <main class="container page-content">
+      <!-- Optional top banner that reminds visitors of business hours. -->
+      <section class="hours-banner">
+        <!-- Banner message shown on the home page. -->
+        We are open Monday to Friday from 9:00 to 17:00.
+      </section>
+
+      <!-- Hero panel containing welcome and business intro copy. -->
+      <section class="hero">
+        <!-- Small label above the main heading. -->
+        <p class="eyebrow">Welcome</p>
+        <!-- Primary welcome message requested for this checkpoint. -->
+        <h1>We're here for you during working hours (Mon-Fri, 9-17).</h1>
+        <!-- Introductory company description requested by the user. -->
+        <p>
+          Tollybis Enterprises is the No 1 vendor in distribution of frozen
+          fish, delivering dependable service for businesses and households.
+        </p>
+        <!-- Address call-to-contact text requested in the brief. -->
+        <p>
+          To place orders or make inquiries, contact us at 29, Makoko Road,
+          Adekunle Yaba.
+        </p>
+        <!-- Call-to-action button that directs users to the contact page. -->
+        <a href="/contact" class="button">Contact us</a>
+      </section>
+    </main>
+  </body>
+</html>

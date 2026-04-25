@@ -1,0 +1,23 @@
+<!-- Header wrapper used to contain site-level navigation. -->
+<header class="site-header">
+  <!-- Main navigation bar with centered width constraint. -->
+  <nav class="navbar container">
+    <!-- Brand link that always returns the user to the home page. -->
+    <a class="brand" href="/">WorkHours App</a>
+    <!-- Group all navigation links for flex layout and wrapping. -->
+    <div class="nav-links">
+      <!-- Home link; add active class when current page key is home. -->
+      <a class="<%= activePage === 'home' ? 'active' : '' %>" href="/">Home</a>
+      <!-- Services link; conditionally receives active class for current route. -->
+      <a
+        class="<%= activePage === 'services' ? 'active' : '' %>"
+        href="/services"
+        >Our Services</a
+      >
+      <!-- Contact link; conditionally receives active class for current route. -->
+      <a class="<%= activePage === 'contact' ? 'active' : '' %>" href="/contact"
+        >Contact us</a
+      >
+    </div>
+  </nav>
+</header>

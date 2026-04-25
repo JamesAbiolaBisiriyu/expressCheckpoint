@@ -1,0 +1,424 @@
+/* Import expressive display and body fonts from Google Fonts. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap");
+
+/* Define reusable color tokens and visual system variables. */
+:root {
+  /* Background gradient start color. */
+  --bg-start: #f9f5ec;
+  /* Background gradient end color. */
+  --bg-end: #dff0ea;
+  /* Primary text color. */
+  --ink: #1f2a37;
+  /* Secondary text color for paragraphs. */
+  --muted: #4b5563;
+  /* Main brand accent color. */
+  --accent: #136f63;
+  /* Soft accent used on hover states. */
+  --accent-soft: #c7ebe4;
+  /* Semi-transparent white for glass-style cards. */
+  --surface: rgba(255, 255, 255, 0.72);
+  /* Soft border tone aligned with accent. */
+  --border: rgba(19, 111, 99, 0.2);
+}
+
+/* Apply predictable sizing model to all elements. */
+* {
+  /* Include border and padding in element width/height calculations. */
+  box-sizing: border-box;
+}
+
+/* Global page styling and atmosphere. */
+body {
+  /* Remove browser default margin. */
+  margin: 0;
+  /* Set primary sans-serif font. */
+  font-family: "Space Grotesk", sans-serif;
+  /* Apply base text color token. */
+  color: var(--ink);
+  /* Ensure full-height layout for short pages. */
+  min-height: 100vh;
+  /* Layer decorative radial and linear gradients for depth. */
+  background:
+    /* Warm glow at top-left. */
+    radial-gradient(circle at 15% 10%, #fff8e8 0%, transparent 35%),
+    /* Cool glow at bottom-right. */
+    radial-gradient(circle at 80% 90%, #bde5da 0%, transparent 30%),
+    /* Base diagonal gradient from start to end tones. */
+    linear-gradient(160deg, var(--bg-start), var(--bg-end));
+}
+
+/* Shared centered container width constraint. */
+.container {
+  /* Keep layout fluid while capping max line length. */
+  width: min(960px, 90%);
+  /* Center horizontally. */
+  margin: 0 auto;
+}
+
+/* Sticky top header for persistent navigation access. */
+.site-header {
+  /* Keep header visible while scrolling. */
+  position: sticky;
+  /* Pin to top edge. */
+  top: 0;
+  /* Ensure header appears above page content. */
+  z-index: 2;
+  /* Create subtle frosted-glass background effect. */
+  backdrop-filter: blur(8px);
+  /* Semi-transparent header background color. */
+  background: rgba(249, 245, 236, 0.75);
+  /* Divider line under header. */
+  border-bottom: 1px solid var(--border);
+}
+
+/* Horizontal navbar alignment and spacing. */
+.navbar {
+  /* Arrange brand and links side by side. */
+  display: flex;
+  /* Push brand and nav links to opposite sides. */
+  justify-content: space-between;
+  /* Vertically center contents. */
+  align-items: center;
+  /* Header padding. */
+  padding: 1rem 0;
+  /* Gap between brand and links block. */
+  gap: 1rem;
+}
+
+/* Brand text style in navbar. */
+.brand {
+  /* Serif display font for stronger brand voice. */
+  font-family: "Fraunces", serif;
+  /* Slightly larger than body text. */
+  font-size: 1.2rem;
+  /* Use primary ink color. */
+  color: var(--ink);
+  /* Remove default underline. */
+  text-decoration: none;
+}
+
+/* Navigation links container settings. */
+.nav-links {
+  /* Place links on one row when space allows. */
+  display: flex;
+  /* Small spacing between links. */
+  gap: 0.6rem;
+  /* Allow wrapping on narrow screens. */
+  flex-wrap: wrap;
+}
+
+/* Base style for each navbar anchor. */
+.nav-links a {
+  /* Remove default text underline. */
+  text-decoration: none;
+  /* Use primary text color. */
+  color: var(--ink);
+  /* Pill-like click area padding. */
+  padding: 0.5rem 0.8rem;
+  /* Fully rounded corners. */
+  border-radius: 999px;
+  /* Smooth hover transition for movement and color. */
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease;
+}
+
+/* Hover behavior for navbar links. */
+.nav-links a:hover {
+  /* Soft accent background on hover. */
+  background: var(--accent-soft);
+  /* Slight upward nudge for tactile feedback. */
+  transform: translateY(-1px);
+}
+
+/* Active nav item style injected from EJS. */
+.nav-links .active {
+  /* Solid accent fill for active route. */
+  background: var(--accent);
+  /* White text for contrast on accent background. */
+  color: #fff;
+}
+
+/* Main page content spacing and entrance animation. */
+.page-content {
+  /* Add vertical breathing room. */
+  padding: 3rem 0 4rem;
+  /* Animate page block on load. */
+  animation: fadeInUp 500ms ease;
+}
+
+/* Shared panel style for hero and notice sections. */
+.hero,
+.notice {
+  /* Glass-style surface background. */
+  background: var(--surface);
+  /* Subtle panel border. */
+  border: 1px solid var(--border);
+  /* Rounded corners for modern card look. */
+  border-radius: 22px;
+  /* Internal spacing. */
+  padding: 2rem;
+  /* Soft shadow for visual elevation. */
+  box-shadow: 0 10px 24px rgba(19, 111, 99, 0.12);
+}
+
+/* Small uppercase label style used in hero section. */
+.eyebrow {
+  /* Convert text to uppercase. */
+  text-transform: uppercase;
+  /* Keep label compact. */
+  font-size: 0.78rem;
+  /* Add tracking for stylized caption feel. */
+  letter-spacing: 0.08em;
+  /* Use muted color to avoid competing with heading. */
+  color: var(--muted);
+  /* Space below label. */
+  margin-bottom: 0.8rem;
+}
+
+/* Shared heading font stack for h1 and h2. */
+h1,
+h2 {
+  /* Use display serif font for emphasis. */
+  font-family: "Fraunces", serif;
+  /* Remove default top margin; keep bottom rhythm. */
+  margin: 0 0 0.8rem;
+}
+
+/* Base paragraph typography style. */
+p {
+  /* Use muted text color for body copy. */
+  color: var(--muted);
+  /* Increase line height for readability. */
+  line-height: 1.7;
+}
+
+/* Shared button styling for links and submit buttons. */
+.button {
+  /* Keep element inline while allowing box metrics. */
+  display: inline-block;
+  /* Space above button from preceding content. */
+  margin-top: 0.8rem;
+  /* Comfortable hit area padding. */
+  padding: 0.75rem 1rem;
+  /* Primary accent background. */
+  background: var(--accent);
+  /* White button label text. */
+  color: #fff;
+  /* Rounded rectangle corners. */
+  border-radius: 12px;
+  /* Remove anchor underline. */
+  text-decoration: none;
+  /* Remove default native button border. */
+  border: none;
+  /* Inherit font settings from parent for consistency. */
+  font: inherit;
+  /* Show pointer cursor on hover. */
+  cursor: pointer;
+}
+
+/* Working-hours reminder banner style. */
+.hours-banner {
+  /* Warm background to signal informational notice. */
+  background: #fff7d6;
+  /* Complementary banner border. */
+  border: 1px solid #f0d272;
+  /* Dark warm text color for contrast. */
+  color: #5a4500;
+  /* Banner padding. */
+  padding: 0.7rem 1rem;
+  /* Rounded banner corners. */
+  border-radius: 12px;
+  /* Space below banner before hero panel. */
+  margin-bottom: 1rem;
+  /* Slightly stronger text emphasis. */
+  font-weight: 500;
+}
+
+/* Responsive service cards grid. */
+.cards {
+  /* Enable grid layout. */
+  display: grid;
+  /* Auto-fit cards with minimum width for responsiveness. */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* Gap between cards. */
+  gap: 1rem;
+}
+
+/* Generic card surface styling. */
+.card {
+  /* Semi-transparent panel background. */
+  background: var(--surface);
+  /* Soft border. */
+  border: 1px solid var(--border);
+  /* Rounded corners. */
+  border-radius: 16px;
+  /* Internal content padding. */
+  padding: 1.2rem;
+}
+
+/* Service availability note emphasis style. */
+.availability-note {
+  /* Space above the note within card. */
+  margin-top: 0.8rem;
+  /* Slightly smaller than body text. */
+  font-size: 0.92rem;
+  /* Accent color to stand out. */
+  color: var(--accent);
+  /* Bolden for quick scanning. */
+  font-weight: 600;
+}
+
+/* Shared notice treatment for urgent and reply notes. */
+.urgent-note,
+.reply-note {
+  /* Separate note from previous content. */
+  margin-top: 1.2rem;
+  /* Light accent background. */
+  background: rgba(19, 111, 99, 0.1);
+  /* Consistent border style. */
+  border: 1px solid var(--border);
+  /* Rounded corners. */
+  border-radius: 12px;
+  /* Inner spacing for readability. */
+  padding: 0.8rem 1rem;
+}
+
+/* Shared style for form feedback messages. */
+.form-feedback {
+  /* Vertical spacing around feedback block. */
+  margin: 1rem 0;
+  /* Rounded notice corners. */
+  border-radius: 12px;
+  /* Comfortable internal spacing. */
+  padding: 0.8rem 1rem;
+  /* Match paragraph rhythm. */
+  line-height: 1.6;
+}
+
+/* Success state colors for positive confirmation. */
+.form-feedback-success {
+  /* Soft green-tinted background. */
+  background: rgba(16, 185, 129, 0.12);
+  /* Green border for success emphasis. */
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  /* Dark green text for readability. */
+  color: #065f46;
+}
+
+/* Error state colors for validation failures. */
+.form-feedback-error {
+  /* Soft red-tinted background. */
+  background: rgba(239, 68, 68, 0.12);
+  /* Red border for error emphasis. */
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  /* Dark red text for readability. */
+  color: #7f1d1d;
+}
+
+/* Contact page two-column responsive layout. */
+.contact-grid {
+  /* Top spacing from intro line. */
+  margin-top: 1rem;
+  /* Enable grid container. */
+  display: grid;
+  /* Gap between form and details cards. */
+  gap: 1rem;
+  /* Auto-fit columns with sensible minimum card width. */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Vertical layout for form controls. */
+.contact-form {
+  /* Use grid for tidy control stacking. */
+  display: grid;
+  /* Small vertical spacing between elements. */
+  gap: 0.5rem;
+}
+
+/* Form label styling. */
+.contact-form label {
+  /* Keep labels high contrast. */
+  color: var(--ink);
+  /* Emphasize labels over field values. */
+  font-weight: 600;
+  /* Add slight separation from previous field. */
+  margin-top: 0.4rem;
+}
+
+/* Shared style for text inputs and textarea. */
+.contact-form input,
+.contact-form textarea {
+  /* Field border style. */
+  border: 1px solid var(--border);
+  /* Rounded field corners. */
+  border-radius: 10px;
+  /* Field internal spacing. */
+  padding: 0.65rem 0.75rem;
+  /* Slightly translucent white background. */
+  background: rgba(255, 255, 255, 0.9);
+  /* Match typography with surrounding content. */
+  font: inherit;
+  /* Primary text color. */
+  color: var(--ink);
+}
+
+/* Textarea-only behavior. */
+.contact-form textarea {
+  /* Allow vertical resizing only. */
+  resize: vertical;
+}
+
+/* Styling for direct contact details list. */
+.contact-list {
+  /* Glass-like background. */
+  background: var(--surface);
+  /* Subtle boundary. */
+  border: 1px solid var(--border);
+  /* Rounded list card corners. */
+  border-radius: 16px;
+  /* Interior spacing with extra left room for bullets. */
+  padding: 1.2rem 1.2rem 1.2rem 2rem;
+}
+
+/* Additional spacing above after-hours guidance text. */
+.after-hours-note {
+  /* Separate from list above. */
+  margin-top: 0.8rem;
+}
+
+/* Define keyframes for subtle fade + upward motion on page load. */
+@keyframes fadeInUp {
+  /* Animation starting state. */
+  from {
+    /* Start transparent. */
+    opacity: 0;
+    /* Start slightly lower than final position. */
+    transform: translateY(8px);
+  }
+  /* Animation ending state. */
+  to {
+    /* End fully visible. */
+    opacity: 1;
+    /* End at natural resting position. */
+    transform: translateY(0);
+  }
+}
+
+/* Mobile layout refinements for narrow screens. */
+@media (max-width: 640px) {
+  /* Stack navbar sections vertically on mobile. */
+  .navbar {
+    /* Place brand above links. */
+    flex-direction: column;
+    /* Align stacked items to left. */
+    align-items: flex-start;
+  }
+
+  /* Reduce panel padding for small screens. */
+  .hero,
+  .notice {
+    /* Mobile-friendly internal spacing. */
+    padding: 1.5rem;
+  }
+}

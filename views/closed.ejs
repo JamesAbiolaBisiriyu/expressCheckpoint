@@ -1,0 +1,32 @@
+<!-- Declare HTML5 doctype for standards-compliant rendering. -->
+<!DOCTYPE html>
+<!-- Root document element with English language metadata. -->
+<html lang="en">
+  <!-- Metadata and stylesheet declarations. -->
+  <head>
+    <!-- Character encoding used by the page. -->
+    <meta charset="UTF-8" />
+    <!-- Viewport settings for responsive layout behavior. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Dynamic title from middleware or route locals. -->
+    <title><%= title %></title>
+    <!-- Shared global stylesheet for consistent visual styling. -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <!-- Begin visible body content. -->
+  <body>
+    <!-- Shared navigation partial shown across all pages. -->
+    <%- include('partials/navbar') %>
+
+    <!-- Main container for closed/notice message. -->
+    <main class="container page-content">
+      <!-- Notice panel presenting status and explanatory text. -->
+      <section class="notice">
+        <!-- Dynamic heading for either closed-hours or not-found states. -->
+        <h1><%= title %></h1>
+        <!-- Dynamic supporting message describing the reason. -->
+        <p><%= message %></p>
+      </section>
+    </main>
+  </body>
+</html>
